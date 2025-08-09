@@ -1,0 +1,632 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise de Perfil Completo - Pretendente</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .form-section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select, textarea, input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 80px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result {
+            display: none;
+            background-color: #f1f1f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .risk-high {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .risk-medium {
+            color: #f39c12;
+            font-weight: bold;
+        }
+        .risk-low {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .notes {
+            font-style: italic;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+        }
+        .warning-sign {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .positive-sign {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .section-title {
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sistema Completo de Análise de Perfil</h1>
+    <h2>Pretendente à Namorado da Minha Filha</h2>
+    
+    <form id="profileForm">
+        <div class="form-section">
+            <h3 class="section-title">Informações Demográficas</h3>
+            
+            <div class="question">
+                <label for="age">Idade do pretendente:</label>
+                <select id="age" required>
+                    <option value="">Selecione...</option>
+                    <option value="10">Menos de 18 anos</option>
+                    <option value="2">18-22 anos</option>
+                    <option value="0">23-27 anos</option>
+                    <option value="3">28-35 anos</option>
+                    <option value="8">Mais de 35 anos</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="ageDifference">Diferença de idade em relação à sua filha:</label>
+                <select id="ageDifference" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Até 2 anos de diferença</option>
+                    <option value="3">3-5 anos de diferença</option>
+                    <option value="6">6-10 anos de diferença</option>
+                    <option value="10">Mais de 10 anos de diferença</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="education">Nível de escolaridade:</label>
+                <select id="education" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Ensino superior completo</option>
+                    <option value="1">Cursando ensino superior</option>
+                    <option value="2">Ensino médio completo</option>
+                    <option value="4">Ensino médio incompleto</option>
+                    <option value="6">Abandonou os estudos</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3 class="section-title">Histórico Familiar e Educação</h3>
+            
+            <div class="question">
+                <label for="parentsRelationship">Como é o relacionamento entre os pais dele?</label>
+                <select id="parentsRelationship" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Bom, relação saudável</option>
+                    <option value="2">Separados, mas se dão bem</option>
+                    <option value="4">Separados com conflitos</option>
+                    <option value="6">Casados mas com muitos conflitos</option>
+                    <option value="8">Histórico de violência doméstica</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="treatsParents">Como ele trata os próprios pais?</label>
+                <select id="treatsParents" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Com respeito e consideração</option>
+                    <option value="2">Respeitoso, mas com algumas discordâncias</option>
+                    <option value="5">Às vezes desrespeitoso ou rude</option>
+                    <option value="8">Frequentemente desrespeitoso ou agressivo</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="childhood">Como ele descreve sua infância?</label>
+                <select id="childhood" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Feliz e equilibrada</option>
+                    <option value="2">Normal, com altos e baixos</option>
+                    <option value="5">Conturbada, com alguns problemas</option>
+                    <option value="8">Traumática ou muito difícil</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="discipline">Que tipo de educação/disciplina ele recebeu na infância?</label>
+                <select id="discipline" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Equilibrada, com diálogo e limites</option>
+                    <option value="2">Rígida, mas sem violência</option>
+                    <option value="5">Autoritária, com punições físicas leves</option>
+                    <option value="8">Violenta ou extremamente repressora</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="siblings">Como é seu relacionamento com irmãos (se tiver)?</label>
+                <select id="siblings" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Bom e saudável</option>
+                    <option value="1">Normal, com alguns conflitos</option>
+                    <option value="3">Conturbado, com rivalidade</option>
+                    <option value="6">Muito conflituoso ou sem contato</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3 class="section-title">Comportamento e Atitudes</h3>
+            
+            <div class="question">
+                <label for="respect">Como ele demonstra respeito pela sua filha?</label>
+                <select id="respect" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Sempre respeitoso em palavras e ações</option>
+                    <option value="3">Geralmente respeitoso, mas já fez comentários questionáveis</option>
+                    <option value="6">Frequentemente desrespeitoso ou condescendente</option>
+                    <option value="10">Já demonstrou comportamentos claramente desrespeitosos</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="control">Ele demonstra comportamentos controladores?</label>
+                <select id="control" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Nunca observado</option>
+                    <option value="4">Já fez comentários sobre como ela deveria se vestir/agir</option>
+                    <option value="7">Fica irritado quando ela sai com amigos/família</option>
+                    <option value="10">Monitora suas redes sociais ou mensagens</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="temper">Como ele lida com situações de frustração ou raiva?</label>
+                <select id="temper" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Mantém a calma e resolve conflitos de forma madura</option>
+                    <option value="3">Às vezes fica irritado, mas se acalma rápido</option>
+                    <option value="7">Tem explosões de raiva ocasionais</option>
+                    <option value="10">Já demonstrou comportamento violento ou agressivo</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="substances">Ele usa álcool, drogas ou outras substâncias?</label>
+                <select id="substances" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Não usa ou usa muito raramente/socialmente</option>
+                    <option value="4">Usa com alguma frequência</option>
+                    <option value="8">Abusa regularmente de alguma substância</option>
+                    <option value="10">Tem histórico de dependência ou uso problemático</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="empathy">Como ele demonstra empatia pelos outros?</label>
+                <select id="empathy" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Muito empático e compassivo</option>
+                    <option value="2">Empático na maioria das situações</option>
+                    <option value="5">Às vezes parece indiferente ao sofrimento alheio</option>
+                    <option value="8">Frequentemente insensível ou cruel</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3 class="section-title">Histórico de Relacionamentos</h3>
+            
+            <div class="question">
+                <label for="history">Como são seus relacionamentos anteriores?</label>
+                <select id="history" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Terminou em bons termos ou não tem histórico</option>
+                    <option value="4">Alguns conflitos, mas nada grave</option>
+                    <option value="7">Terminou de forma conflituosa</option>
+                    <option value="10">Histórico de relacionamentos abusivos ou violentos</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="exPartners">Como ele fala sobre ex-parceiros/as?</label>
+                <select id="exPartners" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Com respeito, assume sua parte nos problemas</option>
+                    <option value="3">Às vezes faz comentários negativos</option>
+                    <option value="6">Frequentemente os culpa por tudo que deu errado</option>
+                    <option value="9">Fala com ódio ou desprezo</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="friends">Como é o círculo de amigos dele?</label>
+                <select id="friends" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Pessoas responsáveis e de boa índole</option>
+                    <option value="3">Variado, algumas influências questionáveis</option>
+                    <option value="6">Muitas influências negativas</option>
+                    <option value="9">Círculo claramente problemático</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3 class="section-title">Valores e Projetos de Vida</h3>
+            
+            <div class="question">
+                <label for="values">Os valores dele são compatíveis com os da sua família?</label>
+                <select id="values" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Muito compatíveis</option>
+                    <option value="3">Compatíveis na maioria dos aspectos</option>
+                    <option value="6">Algumas diferenças importantes</option>
+                    <option value="9">Valores muito diferentes ou opostos</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="ambition">Como são as ambições e projetos de vida dele?</label>
+                <select id="ambition" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Bem definidos e realistas</option>
+                    <option value="3">Algumas metas, mas não muito definidas</option>
+                    <option value="6">Pouca ambição ou planos irreais</option>
+                    <option value="9">Sem planos ou totalmente desinteressado</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="responsibility">Como ele lida com responsabilidades?</label>
+                <select id="responsibility" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Muito responsável e confiável</option>
+                    <option value="3">Assume responsabilidades quando necessário</option>
+                    <option value="6">Tende a evitar responsabilidades</option>
+                    <option value="9">Totalmente irresponsável</option>
+                </select>
+            </div>
+            
+            <div class="question">
+                <label for="genderViews">Como são as visões dele sobre papéis de gênero?</label>
+                <select id="genderViews" required>
+                    <option value="">Selecione...</option>
+                    <option value="0">Igualitárias e modernas</option>
+                    <option value="3">Tradicionais, mas respeitosas</option>
+                    <option value="6">Muito tradicionais e rígidas</option>
+                    <option value="9">Machistas ou misóginas</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3 class="section-title">Observações Adicionais</h3>
+            
+            <div class="question">
+                <label for="redFlags">Quais "bandeiras vermelhas" (comportamentos preocupantes) você observou? Descreva com detalhes:</label>
+                <textarea id="redFlags"></textarea>
+            </div>
+            
+            <div class="question">
+                <label for="positive">Quais aspectos positivos você observou nele? (qualidades, virtudes, comportamentos admiráveis):</label>
+                <textarea id="positive"></textarea>
+            </div>
+            
+            <div class="question">
+                <label for="daughterFeeling">Como sua filha parece se sentir na presença dele?</label>
+                <select id="daughterFeeling">
+                    <option value="">Selecione...</option>
+                    <option value="0">Feliz, segura e confortável</option>
+                    <option value="3">À vontade na maioria das vezes</option>
+                    <option value="6">Às vezes desconfortável ou tensa</option>
+                    <option value="9">Frequentemente nervosa ou com medo</option>
+                </select>
+            </div>
+        </div>
+        
+        <button type="button" onclick="analyzeProfile()">Analisar Perfil Completo</button>
+    </form>
+    
+    <div id="result">
+        <h2>Resultado da Análise Completa</h2>
+        <p><strong>Pontuação de Risco:</strong> <span id="riskScore"></span> <span id="riskLevel"></span></p>
+        <p id="riskDescription"></p>
+        
+        <h3>Análise por Áreas</h3>
+        <div id="areaAnalysis"></div>
+        
+        <h3>Observações Detalhadas</h3>
+        <div id="riskNotes"></div>
+        
+        <div class="warning-sign" id="highRiskWarnings" style="display: none;">
+            <h4>⚠️ Sinais de Alto Risco Identificados</h4>
+            <ul id="highRiskList"></ul>
+        </div>
+        
+        <div class="positive-sign" id="positiveAspects" style="display: none;">
+            <h4>✅ Aspectos Positivos Identificados</h4>
+            <ul id="positiveList"></ul>
+        </div>
+        
+        <div id="finalRecommendation"></div>
+    </div>
+    
+    <script>
+        function analyzeProfile() {
+            // Verificar campos obrigatórios
+            const requiredFields = document.querySelectorAll('select[required]');
+            let allFieldsValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value) {
+                    allFieldsValid = false;
+                    field.style.border = '1px solid red';
+                } else {
+                    field.style.border = '1px solid #ddd';
+                }
+            });
+            
+            if (!allFieldsValid) {
+                alert('Por favor, responda todas as perguntas obrigatórias.');
+                return;
+            }
+            
+            // Calcular pontuação total
+            let totalScore = 0;
+            const scores = {};
+            
+            // Coletar todas as respostas e calcular pontuações
+            const categories = [
+                { id: 'demographic', name: 'Informações Demográficas', fields: ['age', 'ageDifference', 'education'] },
+                { id: 'family', name: 'Histórico Familiar', fields: ['parentsRelationship', 'treatsParents', 'childhood', 'discipline', 'siblings'] },
+                { id: 'behavior', name: 'Comportamento', fields: ['respect', 'control', 'temper', 'substances', 'empathy'] },
+                { id: 'relationships', name: 'Relacionamentos', fields: ['history', 'exPartners', 'friends'] },
+                { id: 'values', name: 'Valores', fields: ['values', 'ambition', 'responsibility', 'genderViews'] }
+            ];
+            
+            // Calcular pontuação para cada categoria
+            categories.forEach(category => {
+                scores[category.id] = { name: category.name, score: 0, max: 0, notes: [] };
+                
+                category.fields.forEach(fieldId => {
+                    const value = parseInt(document.getElementById(fieldId).value);
+                    scores[category.id].score += value;
+                    scores[category.id].max += getMaxValue(fieldId);
+                    totalScore += value;
+                    
+                    // Adicionar notas para respostas preocupantes
+                    if (value >= getThreshold(fieldId)) {
+                        const questionText = document.querySelector(`label[for="${fieldId}"]`).textContent;
+                        scores[category.id].notes.push({
+                            question: questionText,
+                            value: value,
+                            response: document.getElementById(fieldId).options[document.getElementById(fieldId).selectedIndex].text
+                        });
+                    }
+                });
+            });
+            
+            // Adicionar observações do usuário
+            const redFlags = document.getElementById('redFlags').value.trim();
+            const positiveAspects = document.getElementById('positive').value.trim();
+            const daughterFeeling = document.getElementById('daughterFeeling').value ? parseInt(document.getElementById('daughterFeeling').value) : 0;
+            totalScore += daughterFeeling;
+            
+            // Exibir resultados
+            document.getElementById('riskScore').textContent = `${totalScore} (de um máximo de 200)`;
+            
+            let riskLevel, riskDescription, riskClass;
+            const riskPercentage = (totalScore / 200) * 100;
+            
+            if (riskPercentage <= 25) {
+                riskLevel = "Baixo Risco";
+                riskDescription = "O pretendente apresenta um perfil equilibrado e compatível. A educação familiar parece ter sido positiva e ele demonstra comportamentos saudáveis.";
+                riskClass = "risk-low";
+            } else if (riskPercentage <= 50) {
+                riskLevel = "Risco Moderado-Baixo";
+                riskDescription = "Alguns pontos merecem atenção, mas no geral o perfil é aceitável. Observe alguns aspectos específicos que podem ser trabalhados.";
+                riskClass = "risk-low";
+            } else if (riskPercentage <= 65) {
+                riskLevel = "Risco Moderado";
+                riskDescription = "Existem vários sinais que merecem cuidado e monitoramento. Converse com sua filha sobre suas observações.";
+                riskClass = "risk-medium";
+            } else if (riskPercentage <= 80) {
+                riskLevel = "Alto Risco";
+                riskDescription = "Múltiplos sinais de alerta indicam potencial para problemas sérios. Recomenda-se diálogo aberto com sua filha sobre essas preocupações.";
+                riskClass = "risk-high";
+            } else {
+                riskLevel = "Risco Muito Alto";
+                riskDescription = "Perfil extremamente preocupante com alta probabilidade de comportamentos abusivos ou violentos. Intervenção imediata é recomendada.";
+                riskClass = "risk-high";
+            }
+            
+            document.getElementById('riskLevel').textContent = riskLevel;
+            document.getElementById('riskLevel').className = riskClass;
+            document.getElementById('riskDescription').textContent = riskDescription;
+            
+            // Exibir análise por áreas
+            let areaAnalysisHTML = '';
+            categories.forEach(category => {
+                const categoryPercentage = (scores[category.id].score / scores[category.id].max) * 100;
+                let categoryClass = '';
+                
+                if (categoryPercentage <= 25) categoryClass = 'risk-low';
+                else if (categoryPercentage <= 50) categoryClass = 'risk-medium-low';
+                else if (categoryPercentage <= 75) categoryClass = 'risk-medium-high';
+                else categoryClass = 'risk-high';
+                
+                areaAnalysisHTML += `
+                    <div class="question">
+                        <p><strong>${category.name}:</strong> 
+                        <span class="${categoryClass}">${Math.round(categoryPercentage)}% de risco</span></p>
+                        ${scores[category.id].notes.length > 0 ? 
+                         `<ul>${scores[category.id].notes.map(n => `<li><strong>${n.question}</strong>: ${n.response}</li>`).join('')}</ul>` : 
+                         '<p>Nenhum ponto extremamente preocupante identificado nesta área.</p>'}
+                    </div>
+                `;
+            });
+            document.getElementById('areaAnalysis').innerHTML = areaAnalysisHTML;
+            
+            // Exibir sinais de alto risco
+            const highRiskItems = [];
+            
+            // Verificar respostas de alto risco
+            if (parseInt(document.getElementById('temper').value) >= 7) {
+                highRiskItems.push("Problemas graves no controle da raiva");
+            }
+            if (parseInt(document.getElementById('control').value) >= 7) {
+                highRiskItems.push("Comportamentos controladores preocupantes");
+            }
+            if (parseInt(document.getElementById('substances').value) >= 8) {
+                highRiskItems.push("Uso problemático de substâncias");
+            }
+            if (parseInt(document.getElementById('history').value) >= 7) {
+                highRiskItems.push("Histórico de relacionamentos conflituosos ou abusivos");
+            }
+            if (parseInt(document.getElementById('discipline').value) >= 5) {
+                highRiskItems.push("Educação familiar violenta ou repressora");
+            }
+            if (parseInt(document.getElementById('treatsParents').value) >= 5) {
+                highRiskItems.push("Tratamento desrespeitoso com os próprios pais");
+            }
+            if (parseInt(document.getElementById('daughterFeeling').value) >= 6) {
+                highRiskItems.push("Sua filha parece desconfortável ou com medo na presença dele");
+            }
+            
+            if (highRiskItems.length > 0) {
+                document.getElementById('highRiskWarnings').style.display = 'block';
+                document.getElementById('highRiskList').innerHTML = highRiskItems.map(item => `<li>${item}</li>`).join('');
+            }
+            
+            // Exibir aspectos positivos
+            if (positiveAspects) {
+                document.getElementById('positiveAspects').style.display = 'block';
+                document.getElementById('positiveList').innerHTML = `<li>${positiveAspects.replace(/\n/g, '</li><li>')}</li>`;
+            }
+            
+            // Gerar recomendação final
+            let recommendation = '';
+            if (riskPercentage <= 35) {
+                recommendation = `
+                    <div class="positive-sign">
+                        <h4>Recomendação:</h4>
+                        <p>O perfil parece saudável e compatível. Continue observando o relacionamento, mas não há motivos para grande preocupação no momento.</p>
+                    </div>
+                `;
+            } else if (riskPercentage <= 60) {
+                recommendation = `
+                    <div class="warning-sign">
+                        <h4>Recomendação:</h4>
+                        <p>Alguns pontos merecem atenção. Mantenha diálogo aberto com sua filha sobre esses aspectos e observe a evolução do relacionamento.</p>
+                        <p>Considere conversar com o pretendente sobre suas preocupações de forma diplomática.</p>
+                    </div>
+                `;
+            } else if (riskPercentage <= 80) {
+                recommendation = `
+                    <div class="warning-sign">
+                        <h4>Recomendação:</h4>
+                        <p>Múltiplos sinais de alerta indicam risco significativo. Tenha uma conversa séria com sua filha sobre suas preocupações.</p>
+                        <p>Monitore de perto o relacionamento e esteja preparado para intervir se necessário.</p>
+                    </div>
+                `;
+            } else {
+                recommendation = `
+                    <div class="warning-sign">
+                        <h4>Recomendação Urgente:</h4>
+                        <p>Este perfil apresenta características extremamente preocupantes que podem representar perigo para sua filha.</p>
+                        <p>Recomenda-se:</p>
+                        <ul>
+                            <li>Conversa imediata e franca com sua filha</li>
+                            <li>Buscar mais informações sobre o histórico do pretendente</li>
+                            <li>Considerar intervenção profissional se necessário</li>
+                            <li>Manter apoio emocional constante para sua filha</li>
+                        </ul>
+                    </div>
+                `;
+            }
+            document.getElementById('finalRecommendation').innerHTML = recommendation;
+            
+            // Mostrar resultados e rolar para eles
+            document.getElementById('result').style.display = 'block';
+            document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function getMaxValue(fieldId) {
+            const maxValues = {
+                'age': 10, 'ageDifference': 10, 'education': 6,
+                'parentsRelationship': 8, 'treatsParents': 8, 'childhood': 8, 'discipline': 8, 'siblings': 6,
+                'respect': 10, 'control': 10, 'temper': 10, 'substances': 10, 'empathy': 8,
+                'history': 10, 'exPartners': 9, 'friends': 9,
+                'values': 9, 'ambition': 9, 'responsibility': 9, 'genderViews': 9,
+                'daughterFeeling': 9
+            };
+            return maxValues[fieldId] || 10;
+        }
+        
+        function getThreshold(fieldId) {
+            // Define quais respostas devem gerar notas (normalmente as mais altas)
+            const thresholds = {
+                'age': 8, 'ageDifference': 6, 'education': 4,
+                'parentsRelationship': 6, 'treatsParents': 5, 'childhood': 5, 'discipline': 5, 'siblings': 3,
+                'respect': 6, 'control': 4, 'temper': 7, 'substances': 8, 'empathy': 5,
+                'history': 7, 'exPartners': 6, 'friends': 6,
+                'values': 6, 'ambition': 6, 'responsibility': 6, 'genderViews': 6,
+                'daughterFeeling': 6
+            };
+            return thresholds[fieldId] || 5;
+        }
+    </script>
+</body>
+</html>
